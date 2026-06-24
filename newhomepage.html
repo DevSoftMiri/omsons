@@ -1,0 +1,4817 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omsons Glassware — Laboratory Glassware Manufacturer & Suppliers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --blue: #1A56DB;
+            --blue-dark: #1043B2;
+            --blue-light: #EBF2FF;
+            --navy: #0D1B3E;
+            --text: #111827;
+            --text-mid: #374151;
+            --text-muted: #6B7280;
+            --border: #E5E7EB;
+            --bg: #ffffff;
+            --bg-soft: #f8fafc;
+            --green: #059669;
+            --radius: 18px;
+            --radius-sm: 10px;
+            --section-pad: 120px;
+            --top-strip-height: 32px;
+            --main-nav-height: 80px;
+            --header-total-height: calc(var(--top-strip-height) + var(--main-nav-height));
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ── CURSOR GLOW ── */
+        .cursor-glow {
+            position: fixed;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(26, 86, 219, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* ── PAGE LOADER ── */
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--navy);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #page-loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: loaderPulse 1.2s ease-in-out infinite;
+        }
+
+        .loader-bar {
+            width: 180px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            background: var(--blue);
+            border-radius: 2px;
+            animation: loaderFill 1.2s ease-out forwards;
+        }
+
+        @keyframes loaderFill {
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes loaderPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        a,
+        button {
+            transition: all 0.2s ease;
+        }
+
+        /* ════════════════════════════════════════
+            SCROLL REVEAL SYSTEM
+            ════════════════════════════════════════ */
+        [data-reveal] {
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        [data-reveal="fade-up"] {
+            transform: translateY(60px);
+        }
+
+        [data-reveal="fade-down"] {
+            transform: translateY(-50px);
+        }
+
+        [data-reveal="fade-left"] {
+            transform: translateX(-70px);
+        }
+
+        [data-reveal="fade-right"] {
+            transform: translateX(70px);
+        }
+
+        [data-reveal="zoom-in"] {
+            transform: scale(0.85);
+        }
+
+        [data-reveal="zoom-out"] {
+            transform: scale(1.12);
+        }
+
+        [data-reveal="flip-up"] {
+            transform: perspective(600px) rotateX(20deg) translateY(40px);
+        }
+
+        [data-reveal="fade"] {
+            transform: none;
+        }
+
+        [data-reveal].is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        [data-stagger]>* {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-stagger]>*.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        [data-stagger]>*:nth-child(1) {
+            transition-delay: 0.05s;
+        }
+
+        [data-stagger]>*:nth-child(2) {
+            transition-delay: 0.13s;
+        }
+
+        [data-stagger]>*:nth-child(3) {
+            transition-delay: 0.21s;
+        }
+
+        [data-stagger]>*:nth-child(4) {
+            transition-delay: 0.29s;
+        }
+
+        [data-stagger]>*:nth-child(5) {
+            transition-delay: 0.37s;
+        }
+
+        [data-stagger]>*:nth-child(6) {
+            transition-delay: 0.45s;
+        }
+
+        /* ── MAGNETIC CARD EFFECT handled by JS ── */
+        .mag-card {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+        }
+
+        /* ── COUNTER ANIMATION ── */
+        .count-up {
+            display: inline-block;
+        }
+
+        /* ────────── NAV ────────── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: auto;
+        }
+
+        .nav-main {
+            position: static;
+            top: auto;
+            z-index: auto;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 1px 0 var(--border);
+            transition: box-shadow 0.3s, background 0.3s, transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.scrolled .nav-main {
+            box-shadow: 0 4px 28px rgba(0, 0, 0, .10);
+            background: rgba(255, 255, 255, 0.97);
+        }
+
+        .nav-top-strip {
+            position: relative;
+            top: auto;
+            z-index: auto;
+            height: var(--top-strip-height);
+            background: linear-gradient(90deg, #0b1737 0%, #102553 55%, #1a56db 100%);
+            color: rgba(255, 255, 255, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-top-inner {
+            max-width: 1280px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .top-strip-links {
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            list-style: none;
+        }
+
+        .top-strip-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            color: rgba(255, 255, 255, 0.88);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            border-radius: 999px;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .top-strip-links a:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .top-strip-links .nav-dropdown:hover .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        .top-strip-links .dropdown-toggle::after {
+            font-size: 7px;
+        }
+
+        .top-strip-links .dropdown-menu {
+            min-width: 220px;
+            margin-top: 0.2rem;
+            border-color: rgba(26, 86, 219, 0.14);
+        }
+
+        .top-strip-links .dropdown-menu a {
+            color: var(--text-mid);
+            padding: 0.65rem 1rem;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .top-strip-links .dropdown-menu a:hover {
+            color: var(--blue);
+        }
+
+        .nav-main {
+            margin-top: 0;
+            height: var(--main-nav-height);
+        }
+
+        .nav-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding: 0 2rem;
+            gap: 1.5rem;
+        }
+
+        .nav-logo-wrap {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .nav-logo-wrap:hover {
+            transform: scale(1.04);
+        }
+
+        .nav-logo-wrap img {
+            height: 68px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .nav-divider {
+            width: 1px;
+            height: 26px;
+            background: var(--border);
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: .2rem;
+            align-items: center;
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: .4rem .75rem;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-mid);
+            text-decoration: none;
+            border-radius: 7px;
+            transition: color .15s, background .15s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+            background: var(--blue-light);
+        }
+
+        .nav-links a.active {
+            color: var(--blue);
+            font-weight: 700;
+            border-bottom: 2px solid var(--blue);
+            border-radius: 0;
+            padding-bottom: calc(.4rem - 2px);
+        }
+
+        /* Nav active ink underline slide */
+        .nav-ink {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background: var(--blue);
+            border-radius: 2px 2px 0 0;
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle::after {
+            content: '\25BC';
+            font-size: 8px;
+            margin-left: 4px;
+            transition: transform .2s;
+        }
+
+        .nav-dropdown:hover .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 220px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .12);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px) scale(0.97);
+            transform-origin: top left;
+            transition: opacity .25s, transform .25s, visibility .25s;
+            list-style: none;
+            padding: .5rem 0;
+            margin-top: .25rem;
+            z-index: 1000;
+        }
+
+        .nav-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            padding: .6rem 1rem;
+            font-size: 13px;
+            color: var(--text-mid);
+            text-decoration: none;
+            transition: background .15s, color .15s, padding-left .15s;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--blue-light);
+            color: var(--blue);
+            padding-left: 1.25rem;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            margin-left: auto;
+            min-width: 0;
+        }
+
+        .nav-search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            background: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: border-color .15s, color .15s, transform .2s;
+        }
+
+        .nav-search-btn:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            transform: scale(1.1);
+        }
+
+        .btn-catalog,
+        .btn-distributor {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: .45rem 1rem;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-catalog::after,
+        .btn-distributor::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0);
+            transition: background 0.2s;
+        }
+
+        .btn-catalog:hover,
+        .btn-distributor:hover {
+            background: var(--blue-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 86, 219, 0.35);
+        }
+
+        .navbar-search-wrap {
+            display: block;
+            width: 0;
+            min-width: 0;
+            position: relative;
+            transition: width .25s ease, opacity .25s ease, margin-left .25s ease;
+            margin-left: 0;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .navbar-search-wrap.active {
+            width: min(420px, 45vw);
+            margin-left: .35rem;
+            opacity: 1;
+            pointer-events: auto;
+            flex: 1;
+        }
+
+        .navbar-search-box {
+            width: 100%;
+            min-width: 0;
+            padding: .4rem 2.4rem .4rem .75rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-soft);
+            outline: none;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            transition: border-color .15s, background .15s, box-shadow .15s;
+        }
+
+        .navbar-search-box:focus {
+            border-color: var(--blue);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.12);
+        }
+
+        .nav-right.search-active .btn-catalog,
+        .nav-right.search-active .btn-distributor {
+            display: none;
+        }
+
+        .navbar-search-close {
+            position: absolute;
+            top: 50%;
+            right: .55rem;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+            transition: background .15s, color .15s, transform .2s;
+        }
+
+        .navbar-search-close:hover {
+            background: rgba(15, 23, 42, 0.08);
+            color: var(--text);
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        @media (max-width: 900px) {
+            .navbar-search-box {
+                display: none !important;
+            }
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: var(--main-nav-height);
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #fff;
+            flex-direction: column;
+            z-index: 99;
+            overflow-y: auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .12);
+            animation: slideDownMobile .3s ease-out;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .search-overlay,
+        .search-modal {
+            display: none !important;
+        }
+
+        @keyframes slideDownMobile {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            list-style: none;
+            width: 100%;
+            padding: 1rem 0;
+        }
+
+        .mobile-nav-links li {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-mid);
+            text-decoration: none;
+            transition: background .15s, color .15s, padding-left .2s;
+        }
+
+        .mobile-nav-links a:hover {
+            background: var(--blue-light);
+            color: var(--blue);
+            padding-left: 2rem;
+        }
+
+        .mobile-nav-dropdown {
+            position: relative;
+        }
+
+        .mobile-dropdown-toggle::after {
+            content: '\25BC';
+            font-size: 10px;
+            margin-left: auto;
+            transition: transform .2s;
+        }
+
+        .mobile-nav-dropdown.open .mobile-dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        .mobile-dropdown-menu {
+            display: none;
+            list-style: none;
+            background: #f8fafc;
+            padding: 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .3s ease;
+        }
+
+        .mobile-nav-dropdown.open .mobile-dropdown-menu {
+            display: block;
+            max-height: 200px;
+        }
+
+        .mobile-dropdown-menu li {
+            border: none;
+        }
+
+        .mobile-dropdown-menu a {
+            padding: 0.75rem 1.5rem 0.75rem 2.5rem;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .mobile-dropdown-menu a:hover {
+            background: #ebebf2;
+            color: var(--blue);
+        }
+
+        .mobile-nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+
+        .mobile-nav-buttons a,
+        .mobile-nav-buttons button {
+            width: 100%;
+            padding: .75rem 1rem;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .mobile-btn-catalog,
+        .mobile-btn-distributor {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: background .15s, transform .2s;
+        }
+
+        .mobile-btn-catalog:hover,
+        .mobile-btn-distributor:hover {
+            background: var(--blue-dark);
+            transform: scale(0.98);
+        }
+
+        .nav-hamburger {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: transform 0.3s;
+        }
+
+        .nav-hamburger.active {
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 900px) {
+            :root {
+                --header-total-height: var(--main-nav-height);
+            }
+
+            nav {
+                height: auto;
+            }
+
+            .nav-top-strip {
+                display: none;
+            }
+
+            .nav-main {
+                margin-top: 0;
+                height: var(--main-nav-height);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-hamburger {
+                display: flex;
+            }
+
+            .nav-divider {
+                display: none;
+            }
+
+            .nav-right {
+                display: none;
+            }
+        }
+
+        @media (min-width: 901px) {
+            .nav-hamburger {
+                display: none !important;
+            }
+
+            .mobile-menu {
+                display: none !important;
+            }
+        }
+
+        /* ════════════════════════════════════════
+            HERO
+            ════════════════════════════════════════ */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - var(--header-total-height));
+            min-height: 420px;
+            max-height: 780px;
+            aspect-ratio: 1903 / 766;
+            overflow: hidden;
+        }
+
+        .slides-container {
+            position: absolute;
+            inset: 0;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            background-color: var(--navy);
+            background-image: var(--bg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .slide.prev {
+            opacity: 0;
+            z-index: 1;
+        }
+
+        .slide-overlay {
+            display: none;
+        }
+
+        .slide-content {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 6% 120px;
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(32px) scale(0.98);
+            transition: opacity 0.8s ease 0.5s, transform 0.8s ease 0.5s;
+        }
+
+        .slide.active .slide-content {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .slide-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .25);
+            color: rgba(255, 255, 255, .9);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            width: fit-content;
+            animation: badgePulse 3s ease-in-out infinite;
+        }
+
+        .slide-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #60A5FA;
+            border-radius: 50%;
+            display: inline-block;
+            animation: dotBlink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(96, 165, 250, 0);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(96, 165, 250, 0.15);
+            }
+        }
+
+        @keyframes dotBlink {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.4);
+            }
+        }
+
+        .slide-heading {
+            font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.25rem;
+        }
+
+        .slide-heading span {
+            color: #60A5FA;
+        }
+
+        .slide-sub {
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, .82);
+            letter-spacing: .5px;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .slide-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-60%);
+            z-index: 10;
+            background: rgba(255, 255, 255, .1);
+            border: 1.5px solid rgba(255, 255, 255, .2);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.25s, border-color 0.25s;
+        }
+
+        .slide-arrow:hover {
+            background: rgba(255, 255, 255, .25);
+            border-color: rgba(255, 255, 255, .5);
+            transform: translateY(-60%) scale(1.12);
+        }
+
+        .slide-prev {
+            left: 2rem;
+        }
+
+        .slide-next {
+            right: 2rem;
+        }
+
+        .slide-dots {
+            position: absolute;
+            bottom: 90px;
+            left: 6%;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .35);
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: background 0.25s, width 0.3s, transform 0.2s;
+        }
+
+        .dot:hover {
+            transform: scale(1.3);
+        }
+
+        .dot.active {
+            background: #fff;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .slide-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, .12);
+            z-index: 10;
+        }
+
+        .slide-progress-bar {
+            height: 100%;
+            background: var(--blue);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Hero stats strip */
+        .hero-stats-strip {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(9, 20, 50, .88);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            height: 72px;
+            padding: 0 2rem;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 0 2.5rem;
+            flex: 1;
+            max-width: 200px;
+            cursor: default;
+            transition: transform 0.3s;
+        }
+
+        .hero-stat:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-stat-num {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -.5px;
+            line-height: 1;
+        }
+
+        .hero-stat-num em {
+            color: #60A5FA;
+            font-style: normal;
+        }
+
+        .hero-stat-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, .5);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            white-space: nowrap;
+        }
+
+        .hero-stat-divider {
+            width: 1px;
+            height: 36px;
+            background: rgba(255, 255, 255, .1);
+            flex-shrink: 0;
+        }
+
+        /* ════════════════════════════════════════
+            SECTIONS
+            ════════════════════════════════════════ */
+        .section {
+            padding: 3rem;
+            min-height: calc(100vh - var(--header-total-height));
+            display: flex;
+            align-items: center;
+            scroll-margin-top: var(--header-total-height);
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-alt {
+            background: var(--bg-soft);
+        }
+
+        #filters,
+        #instruments,
+        #plasticware,
+        #thermometers,
+        #hydrometers {
+            min-height: 100vh;
+        }
+
+        /* Animated section background blobs */
+        .section::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(26, 86, 219, 0.04) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            pointer-events: none;
+            animation: blobFloat 12s ease-in-out infinite alternate;
+        }
+
+        .section-alt::before {
+            background: radial-gradient(circle, rgba(26, 86, 219, 0.035) 0%, transparent 70%);
+            top: auto;
+            bottom: -200px;
+            right: auto;
+            left: -200px;
+            animation: blobFloat 14s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes blobFloat {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(60px, 40px) scale(1.1);
+            }
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: .75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-eyebrow::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--blue);
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.35rem);
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -.5px;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-sub {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-width: 560px;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header.center {
+            text-align: center;
+        }
+
+        .section-header.center .section-sub {
+            margin: 0 auto;
+        }
+
+        .section-header.center .section-eyebrow {
+            justify-content: center;
+        }
+
+        /* ── ABOUT ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-mid);
+            line-height: 1.8;
+            margin-bottom: 1.1rem;
+            font-size: 15px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .about-feat {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .04);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s, border-color 0.35s;
+        }
+
+        .about-feat:hover {
+            transform: translateY(-6px) rotate(-0.5deg);
+            box-shadow: 0 20px 48px rgba(26, 86, 219, .12);
+            border-color: rgba(26, 86, 219, 0.3);
+        }
+
+        .about-feat-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--blue-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .about-feat:hover .about-feat-icon {
+            transform: scale(1.15) rotate(10deg);
+            background: #d0e0ff;
+        }
+
+        .about-feat span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .about-cta {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.72rem 1.5rem;
+            background: var(--blue);
+            color: #fff;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.2s, transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(26, 86, 219, 0.35);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.72rem 1.5rem;
+            border: 1.5px solid var(--border);
+            color: var(--text-mid);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            background: #fff;
+            cursor: pointer;
+            transition: border-color 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+        }
+
+        .about-img-wrap {
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--blue-light);
+            min-height: 560px;
+            position: relative;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.5s;
+        }
+
+        .about-img-wrap:hover {
+            transform: translateY(-8px) rotate(0.5deg);
+            box-shadow: 0 40px 80px rgba(26, 86, 219, .16);
+        }
+
+        .about-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Floating particles around about image */
+        .about-img-wrap::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid rgba(26, 86, 219, 0.2);
+            animation: floatOrbit 6s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .about-img-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            left: -15px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(26, 86, 219, 0.1);
+            animation: floatOrbit 8s linear infinite reverse;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes floatOrbit {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(10px, -10px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(0, -20px) scale(1);
+            }
+
+            75% {
+                transform: translate(-10px, -10px) scale(0.9);
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        .inline-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .inline-stat {
+            text-align: center;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1rem 0.75rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .04);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .inline-stat:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 16px 40px rgba(26, 86, 219, .12);
+            border-color: rgba(26, 86, 219, 0.25);
+        }
+
+        .inline-stat .num {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--blue);
+            line-height: 1;
+        }
+
+        .inline-stat .num em {
+            font-style: normal;
+        }
+
+        .inline-stat .lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            margin-top: 4px;
+        }
+
+        /* ── METRICS BAR ── */
+        .metrics-bar {
+            background: var(--navy);
+            padding: 3.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-margin-top: 80px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metrics-bar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.05), transparent);
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            from {
+                transform: translateX(-100%);
+            }
+
+            to {
+                transform: translateX(100%);
+            }
+        }
+
+        .metrics-message {
+            max-width: 980px;
+            margin: 0 auto;
+            text-align: center;
+            color: #fff;
+            font-size: clamp(1.5rem, 3vw, 2.4rem);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.03em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .metrics-message span {
+            color: #60A5FA;
+        }
+
+        /* ── PRODUCT SECTIONS ── */
+        .product-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .clickable-section {
+            cursor: pointer;
+        }
+
+        .product-section.reverse {
+            direction: rtl;
+        }
+
+        .product-section.reverse>* {
+            direction: ltr;
+        }
+
+        .product-content .sub-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--blue);
+            background: var(--blue-light);
+            padding: 3px 10px;
+            border-radius: 5px;
+            margin-bottom: .75rem;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .product-content:hover .sub-tag {
+            background: #d0e4ff;
+            transform: translateX(4px);
+        }
+
+        .product-content h2 {
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -.4px;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        .product-content p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .product-visual {
+            background: #f8fafc;
+            border-radius: 32px;
+            padding: 40px;
+            min-height: 440px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.5s;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, .06);
+        }
+
+        .product-visual:hover {
+            transform: translateY(-12px) rotate(0.5deg);
+            box-shadow: 0 32px 72px rgba(26, 86, 219, .14);
+        }
+
+        .product-visual.bg-white {
+            background: #fff;
+        }
+
+        .product-visual.no-bg {
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .product-visual.no-bg:hover {
+            box-shadow: none;
+            transform: translateY(-8px);
+        }
+
+        /* Shimmer on product visual */
+        .product-visual::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s ease;
+        }
+
+        .product-visual:hover::after {
+            left: 160%;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--blue);
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: .5rem;
+            transition: color 0.2s, gap 0.25s, transform 0.2s;
+            position: relative;
+        }
+
+        .card-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--blue);
+            transition: width 0.3s ease;
+        }
+
+        .card-link:hover {
+            color: var(--blue-dark);
+            gap: 10px;
+        }
+
+        .card-link:hover::after {
+            width: 100%;
+        }
+
+        .card-link svg {
+            transition: transform 0.25s;
+        }
+
+        .card-link:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* ── FILTER FEATURE GRID ── */
+        .filter-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: .85rem;
+            margin: 1.2rem 0 .9rem;
+        }
+
+        .filter-feature-card {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: .8rem .7rem .7rem;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.4s, border-color 0.4s, background 0.4s;
+            animation: featureBob 6s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        .filter-feature-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top center, rgba(96, 165, 250, 0.16), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: -1;
+        }
+
+        .filter-feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -140%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+
+        .filter-feature-card:hover {
+            transform: translateY(-6px) scale(1.04);
+            box-shadow: 0 20px 44px rgba(26, 86, 219, .14);
+            border-color: rgba(26, 86, 219, 0.25);
+            background: linear-gradient(180deg, #ffffff 0%, #eef6ff 100%);
+            animation-play-state: paused;
+        }
+
+        .filter-feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .filter-feature-card:hover::after {
+            left: 150%;
+        }
+
+        .filter-feature-card img {
+            width: 100%;
+            max-width: 74px;
+            height: 74px;
+            object-fit: contain;
+            margin: 0 auto .55rem;
+            display: block;
+            transition: transform 0.4s ease, filter 0.4s ease;
+            filter: drop-shadow(0 8px 18px rgba(37, 99, 235, 0.12));
+        }
+
+        .filter-feature-card:hover img {
+            transform: scale(1.15) translateY(-4px);
+            filter: drop-shadow(0 16px 28px rgba(37, 99, 235, 0.22));
+        }
+
+        .filter-feature-card span {
+            display: block;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.3;
+            text-transform: capitalize;
+            letter-spacing: 0.01em;
+            transition: transform 0.35s ease, color 0.35s ease;
+        }
+
+        .filter-feature-card:hover span {
+            transform: translateY(-2px);
+            color: #1043B2;
+        }
+
+        @keyframes featureBob {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .filter-visual-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .filter-visual-stack img {
+            display: block;
+            width: 100%;
+            border-radius: 18px;
+            object-fit: contain;
+            background: #fff;
+        }
+
+        .filter-visual-main {
+            padding: 1rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .filter-visual-extra {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .filter-visual-extra img {
+            padding: .75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .read-more-text.collapsed {
+            overflow: visible;
+            max-height: none;
+        }
+
+        .read-more-btn {
+            display: none !important;
+        }
+
+        /* ── PRODUCT CARDS ── */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .05);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s, border-color 0.4s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) rotate(-0.3deg);
+            box-shadow: 0 32px 64px rgba(26, 86, 219, .16);
+            border-color: rgba(26, 86, 219, 0.3);
+        }
+
+        .product-icon {
+            width: 100%;
+            height: 200px;
+            background: var(--blue-light);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: transform 0.5s ease;
+            overflow: hidden;
+        }
+
+        .product-card:hover .product-icon {
+            transform: scale(1.06);
+        }
+
+        .product-card-body {
+            padding: 1.25rem 1.5rem 1.5rem;
+        }
+
+        .product-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: .4rem;
+        }
+
+        .product-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: .75rem;
+        }
+
+        /* ── GLASSWARE SHOWCASE ── */
+        .glassware-showcase {
+            display: grid;
+            grid-template-columns: 1fr minmax(300px, 380px) 1fr;
+            gap: 1.5rem;
+            align-items: center;
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .clickable-section:focus-visible {
+            outline: 3px solid rgba(26, 86, 219, 0.35);
+            outline-offset: 8px;
+            border-radius: 28px;
+        }
+
+        .glassware-feature-column {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .glassware-feature-column:first-child .filter-feature-card:nth-child(1) {
+            animation-delay: .1s;
+        }
+
+        .glassware-feature-column:first-child .filter-feature-card:nth-child(2) {
+            animation-delay: .45s;
+        }
+
+        .glassware-feature-column:first-child .filter-feature-card:nth-child(3) {
+            animation-delay: .8s;
+        }
+
+        .glassware-feature-column:last-child .filter-feature-card:nth-child(1) {
+            animation-delay: .25s;
+        }
+
+        .glassware-feature-column:last-child .filter-feature-card:nth-child(2) {
+            animation-delay: .65s;
+        }
+
+        .glassware-feature-column:last-child .filter-feature-card:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .glassware-main-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+            border: 1px solid rgba(26, 86, 219, 0.12);
+            border-radius: 28px;
+            padding: 2.2rem 1.85rem;
+            box-shadow: 0 20px 48px rgba(15, 23, 42, 0.10);
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s, border-color 0.4s;
+            animation: glasswareFloat 5.5s ease-in-out infinite;
+        }
+
+        .glassware-main-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(96, 165, 250, 0.20), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(26, 86, 219, 0.12), transparent 38%);
+            pointer-events: none;
+        }
+
+        .glassware-main-card::after {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 22px;
+            pointer-events: none;
+        }
+
+        .glassware-main-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 40px 80px rgba(26, 86, 219, .18);
+            border-color: rgba(26, 86, 219, 0.3);
+            animation-play-state: paused;
+        }
+
+        .glassware-main-image {
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto 1.25rem;
+            display: block;
+            object-fit: contain;
+            filter: drop-shadow(0 14px 28px rgba(26, 86, 219, 0.15));
+            transition: transform 0.5s ease, filter 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .glassware-main-card:hover .glassware-main-image {
+            transform: translateY(-6px) scale(1.06) rotate(1deg);
+            filter: drop-shadow(0 24px 40px rgba(26, 86, 219, 0.22));
+        }
+
+        .glassware-main-card h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: .85rem;
+            line-height: 1.2;
+            position: relative;
+            z-index: 1;
+        }
+
+        .glassware-main-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.75;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes glasswareFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        /* ────── HIDDEN FEATURES ────── */
+        #about .about-features,
+        #products .products-grid,
+        #hydrometers .about-features,
+        #instruments .about-features {
+            display: none;
+        }
+
+        #plasticware .product-content>p:nth-of-type(4) {
+            display: none;
+        }
+
+        .standards-strip {
+            position: relative;
+            padding: 26px 0 30px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+            border-top: 1px solid rgba(26, 86, 219, 0.08);
+            border-bottom: 1px solid rgba(26, 86, 219, 0.08);
+        }
+
+        .standards-strip::before,
+        .standards-strip::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .standards-strip::before {
+            background:
+                radial-gradient(circle at 15% 50%, rgba(26, 86, 219, 0.10), transparent 20%),
+                radial-gradient(circle at 82% 20%, rgba(96, 165, 250, 0.14), transparent 22%);
+            opacity: 0.85;
+        }
+
+        .standards-strip::after {
+            background: linear-gradient(90deg, #eef5ff 0%, transparent 10%, transparent 90%, #eef5ff 100%);
+            z-index: 2;
+        }
+
+        .standards-strip-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .standards-strip-head {
+            text-align: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .standards-strip-head p {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 0.35rem;
+        }
+
+        .standards-strip-head h3 {
+            font-size: clamp(1.2rem, 2vw, 1.7rem);
+            font-weight: 800;
+            color: var(--navy);
+            letter-spacing: -0.4px;
+        }
+
+        .standards-marquee {
+            display: flex;
+            width: max-content;
+            gap: 1rem;
+            animation: standardsScroll 22s linear infinite;
+            will-change: transform;
+        }
+
+        .standards-strip:hover .standards-marquee {
+            animation-play-state: paused;
+        }
+
+        .standards-card {
+            width: 170px;
+            min-width: 170px;
+            height: 108px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(26, 86, 219, 0.12);
+            box-shadow: 0 18px 40px rgba(13, 27, 62, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(12px);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            animation: standardsFloat 5.5s ease-in-out infinite;
+        }
+
+        .standards-card:nth-child(2n) {
+            animation-delay: .5s;
+        }
+
+        .standards-card:nth-child(3n) {
+            animation-delay: 1s;
+        }
+
+        .standards-card:hover {
+            transform: translateY(-10px) scale(1.04);
+            box-shadow: 0 24px 54px rgba(26, 86, 219, 0.16);
+            border-color: rgba(26, 86, 219, 0.3);
+        }
+
+        .standards-card img {
+            max-width: 100%;
+            max-height: 56px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: saturate(1.05);
+        }
+
+        @keyframes standardsScroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(calc(-50% - 0.5rem));
+            }
+        }
+
+        @keyframes standardsFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* ════════════════════════════════════════
+            WHY CHOOSE OMSONS
+            ════════════════════════════════════════ */
+        .why-section {
+            background: var(--bg);
+            padding: 100px 2rem;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            scroll-margin-top: 80px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated grid background */
+        .why-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(26, 86, 219, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 86, 219, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            animation: gridShift 20s linear infinite;
+        }
+
+        @keyframes gridShift {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 60px 60px;
+            }
+        }
+
+        .why-stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .why-stat-card {
+            background: linear-gradient(135deg, #f0f5ff 0%, #e8f0fe 100%);
+            border: 1px solid rgba(26, 86, 219, .12);
+            border-radius: 20px;
+            padding: 1.75rem 1.5rem;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s, background 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), #60A5FA);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .why-stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 24px 56px rgba(26, 86, 219, .18);
+            background: linear-gradient(135deg, #ddeaff 0%, #d0e0ff 100%);
+        }
+
+        .why-stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .why-stat-num {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: var(--blue);
+            letter-spacing: -1.5px;
+            line-height: 1;
+            margin-bottom: .4rem;
+        }
+
+        .why-stat-num em {
+            color: var(--navy);
+            font-style: normal;
+        }
+
+        .why-stat-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-mid);
+            text-transform: uppercase;
+            letter-spacing: .8px;
+        }
+
+        .why-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .why-left .section-eyebrow {
+            margin-bottom: .75rem;
+        }
+
+        .why-left h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 900;
+            color: var(--navy);
+            letter-spacing: -.8px;
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+        }
+
+        .why-left h2 span {
+            color: var(--blue);
+        }
+
+        .why-left>p {
+            font-size: 15.5px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            max-width: 460px;
+        }
+
+        .why-trust-badges {
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: .45rem 1rem;
+            background: var(--blue-light);
+            border: 1px solid rgba(26, 86, 219, .2);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--blue);
+            letter-spacing: .4px;
+            transition: background 0.25s, transform 0.25s, box-shadow 0.25s, color 0.25s;
+        }
+
+        .trust-badge:hover {
+            background: var(--blue);
+            color: #fff;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(26, 86, 219, .3);
+        }
+
+        .trust-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .why-feat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .why-feat-card {
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: 22px;
+            padding: 1.75rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s, border-color 0.4s;
+        }
+
+        .why-feat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), #60A5FA);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .why-feat-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26, 86, 219, 0.03), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .why-feat-card:hover {
+            transform: translateY(-8px) rotate(-0.5deg);
+            box-shadow: 0 28px 64px rgba(26, 86, 219, .15);
+            border-color: rgba(26, 86, 219, 0.3);
+        }
+
+        .why-feat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .why-feat-card:hover::after {
+            opacity: 1;
+        }
+
+        .why-feat-emoji {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+            transform-origin: center;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .why-feat-card:hover .why-feat-emoji {
+            animation: whyEmojiPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes whyEmojiPop {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            55% {
+                transform: translateY(-10px) scale(1.28);
+            }
+
+            100% {
+                transform: translateY(-4px) scale(1.14);
+            }
+        }
+
+        .why-feat-card h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: .4rem;
+            letter-spacing: -.2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .why-feat-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.65;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ════════════════════════════════════════
+            CTA
+            ════════════════════════════════════════ */
+        .cta-section {
+            background: linear-gradient(135deg, #0a1f5e 0%, #1043B2 50%, #153f96 100%);
+            padding: var(--section-pad) 2rem;
+            position: relative;
+            overflow: hidden;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-margin-top: 80px;
+            box-sizing: border-box;
+        }
+
+        /* Animated orbs */
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.18) 0%, transparent 70%);
+            animation: ctaOrb1 8s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(26, 86, 219, 0.28) 0%, transparent 70%);
+            animation: ctaOrb2 10s ease-in-out infinite alternate-reverse;
+            pointer-events: none;
+        }
+
+        @keyframes ctaOrb1 {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(-60px, 60px) scale(1.2);
+            }
+        }
+
+        @keyframes ctaOrb2 {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(50px, -50px) scale(1.15);
+            }
+        }
+
+        /* Floating particles */
+        .cta-particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .cta-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            from {
+                transform: translateY(100%) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-100%) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .cta-inner {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #93C5FD;
+            margin-bottom: 1.25rem;
+        }
+
+        .cta-eyebrow::before,
+        .cta-eyebrow::after {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: rgba(147, 197, 253, 0.5);
+        }
+
+        .cta-section h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -.6px;
+            margin-bottom: .85rem;
+            line-height: 1.15;
+        }
+
+        .cta-section h2 span {
+            color: #60A5FA;
+        }
+
+        .cta-section>.cta-inner>p {
+            color: rgba(255, 255, 255, .65);
+            font-size: 17px;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: .75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .btn-white {
+            padding: .85rem 1.75rem;
+            background: #fff;
+            color: var(--navy);
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+        }
+
+        .btn-white::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(26, 86, 219, 0.08), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+
+        .btn-white:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, .22);
+            background: #f0f5ff;
+        }
+
+        .btn-outline-hero {
+            padding: .85rem 1.75rem;
+            border: 1.5px solid rgba(255, 255, 255, .4);
+            color: #fff;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn-outline-hero:hover {
+            background: rgba(255, 255, 255, .14);
+            border-color: rgba(255, 255, 255, .8);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+        }
+
+        .cta-trust-strip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255, 255, 255, .12);
+            padding-top: 1.75rem;
+        }
+
+        .cta-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, .6);
+            padding: 0 1.5rem;
+            border-right: 1px solid rgba(255, 255, 255, .15);
+            letter-spacing: .3px;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .cta-trust-item:hover {
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .cta-trust-item:last-child {
+            border-right: none;
+        }
+
+        .cta-trust-item::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #60A5FA;
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+            animation: trustDot 2s ease-in-out infinite;
+        }
+
+        @keyframes trustDot {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.5);
+            }
+        }
+
+        /* ════════════════════════════════════════
+            CONTACT
+            ════════════════════════════════════════ */
+        .contact-section {
+            background: var(--bg-soft);
+            padding: var(--section-pad) 2rem;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            scroll-margin-top: 80px;
+            box-sizing: border-box;
+        }
+
+        .contact-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 5rem;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            letter-spacing: -.4px;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1.1rem;
+        }
+
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--blue-light);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.25s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-detail:hover .contact-icon {
+            background: var(--blue);
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 6px 20px rgba(26, 86, 219, .3);
+        }
+
+        .contact-detail:hover .contact-icon svg path {
+            stroke: #fff;
+        }
+
+        .contact-detail span {
+            font-size: 14px;
+            color: var(--text-mid);
+        }
+
+        .contact-detail a {
+            color: var(--blue);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-detail a:hover {
+            color: var(--blue-dark);
+        }
+
+        .contact-form {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.25rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-form:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, .12);
+        }
+
+        .contact-form h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: .65rem .9rem;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            background: var(--bg-soft);
+            outline: none;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, transform 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--blue);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(26, 86, 219, .1);
+            transform: translateY(-1px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: .8rem;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.2s, transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .btn-submit:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-submit:hover {
+            background: var(--blue-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(26, 86, 219, .35);
+        }
+
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+
+        /* ════════════════════════════════════════
+            FOOTER
+            ════════════════════════════════════════ */
+        footer {
+            background: var(--navy);
+            padding: 80px 2rem 0;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .footer-brand .logo {
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: .75rem;
+            transition: transform 0.3s;
+        }
+
+        .footer-brand .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .footer-brand .logo img {
+            height: 68px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, .45);
+            font-size: 13.5px;
+            line-height: 1.65;
+            max-width: 260px;
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .4);
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: .6rem;
+        }
+
+        .footer-col a {
+            color: rgba(255, 255, 255, .6);
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.2s, padding-left 0.25s, letter-spacing 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-col a::before {
+            content: '›';
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+            transform: translateX(-6px);
+        }
+
+        .footer-col a:hover {
+            color: #fff;
+            padding-left: 4px;
+        }
+
+        .footer-col a:hover::before {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .footer-bottom {
+            padding: 1.5rem 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .35);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: .5rem;
+        }
+
+        .social-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, .6);
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.25s, color 0.25s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--blue);
+            color: #fff;
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(26, 86, 219, .4);
+        }
+
+        .footer-modern {
+            background: #ffffff;
+            padding: 82px 2rem 0;
+            border-top: 1px solid rgba(13, 27, 62, 0.08);
+        }
+
+        .footer-modern .footer-inner {
+            max-width: 1280px;
+        }
+
+        .footer-intro-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 3rem;
+            padding: 0 0 3.5rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(13, 27, 62, 0.08);
+        }
+
+        .footer-intro-card h4 {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--navy);
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-intro-card p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #7b8aa5;
+            max-width: 390px;
+        }
+
+        .footer-modern .footer-grid {
+            grid-template-columns: 1.2fr .95fr 1.15fr 1.15fr;
+            gap: 3.25rem;
+            padding-bottom: 2.75rem;
+            border-bottom: none;
+        }
+
+        .footer-modern .footer-col h4 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 1.35rem;
+            letter-spacing: -.3px;
+            text-transform: none;
+        }
+
+        .footer-modern .footer-col li {
+            margin-bottom: .95rem;
+        }
+
+        .footer-modern .footer-col a {
+            color: var(--text-mid);
+            transition: color 0.2s, transform 0.2s;
+            gap: 0;
+        }
+
+        .footer-modern .footer-col a::before {
+            display: none;
+        }
+
+        .footer-modern .footer-col a:hover {
+            color: var(--blue);
+            padding-left: 0;
+            transform: translateX(3px);
+        }
+
+        .footer-modern .footer-about p {
+            color: var(--text-mid);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 330px;
+            margin-bottom: 1.4rem;
+        }
+
+        .footer-modern .footer-social {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-modern .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(13, 27, 62, 0.08);
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 0;
+            color: transparent;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .footer-modern .social-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .footer-modern .footer-social .social-btn:nth-child(1) {
+            background-image: url("https://res.cloudinary.com/dzrg0utcm/image/upload/v1781587635/facebook_dysxgb.png");
+        }
+
+        .footer-modern .footer-social .social-btn:nth-child(2) {
+            background-image: url("https://res.cloudinary.com/dzrg0utcm/image/upload/v1781587635/instagram_v4xhem.png");
+        }
+
+        .footer-modern .footer-social .social-btn:nth-child(3) {
+            background-image: url("https://res.cloudinary.com/dzrg0utcm/image/upload/v1781587635/twitter_lqtfyr.png");
+        }
+
+        .footer-modern .footer-social .social-btn:nth-child(4) {
+            background-image: url("https://res.cloudinary.com/dzrg0utcm/image/upload/v1781587635/social_e0zgyf.png");
+        }
+
+        .footer-modern .footer-social .social-btn:nth-child(5) {
+            display: none;
+        }
+
+        .footer-modern .social-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 12px 24px rgba(13, 27, 62, 0.18);
+            filter: brightness(1.03);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact-icon {
+            width: 22px;
+            flex-shrink: 0;
+            color: #4057a6;
+            font-size: 22px;
+            line-height: 1.1;
+        }
+
+        .footer-contact-copy,
+        .footer-contact-copy a {
+            color: var(--text-mid);
+            font-size: 14px;
+            line-height: 1.45;
+            text-decoration: none;
+        }
+
+        .footer-contact-copy a:hover {
+            color: var(--blue);
+        }
+
+        .footer-contact-group {
+            margin: 1rem 0 0.35rem;
+        }
+
+        .footer-contact-group strong {
+            display: block;
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 0.45rem;
+        }
+
+        .footer-enquiry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-enquiry-form input {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #dfe4ee;
+            background: #ffffff;
+            padding: 0 1rem;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .footer-enquiry-form input:focus {
+            border-color: rgba(26, 86, 219, 0.55);
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.08);
+        }
+
+        .footer-submit {
+            align-self: center;
+            margin-top: 0.15rem;
+            min-width: 124px;
+            height: 54px;
+            border: none;
+            border-radius: 6px;
+            background: #4057a6;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .footer-submit:hover {
+            background: #31478f;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(64, 87, 166, 0.22);
+        }
+
+        .footer-modern .footer-bottom {
+            background: #31478f;
+            margin: 0 -2rem;
+            padding: 0;
+            justify-content: center;
+            position: relative;
+            display: none;
+        }
+
+        .footer-modern .footer-bottom p {
+            color: transparent;
+            font-size: 0;
+            padding: 1rem 1.25rem;
+            text-align: center;
+        }
+
+        .footer-modern .footer-bottom p::before {
+            content: "Copyright © Omsons Glassware Pvt. Ltd. 2026. All Rights Reserved";
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .footer-modern .footer-bottom .footer-social {
+            display: none;
+        }
+
+        .footer-scroll-up {
+            position: absolute;
+            right: 6.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: #4d62ac;
+            color: #fff;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .footer-scroll-up::before {
+            content: "^";
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .footer-scroll-up:hover {
+            background: #3d529b;
+            transform: translateY(-50%) scale(1.03);
+        }
+
+        .site-end-strip {
+            background: linear-gradient(180deg, #101f46 0%, #0b1633 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+        }
+
+        .site-end-strip-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem 1.35rem;
+            display: grid;
+            grid-template-columns: 1.2fr 1.6fr auto;
+            align-items: center;
+            gap: 1.25rem 2rem;
+        }
+
+        .site-end-payments {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .site-end-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 56px;
+            height: 28px;
+            padding: 0 0.8rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #f3f6ff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .site-end-note {
+            color: rgba(232, 239, 255, 0.72);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .site-end-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem 1.8rem;
+        }
+
+        .site-end-links a {
+            color: rgba(232, 239, 255, 0.74);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s ease;
+        }
+
+        .site-end-links a:hover {
+            color: #ffffff;
+        }
+
+        .site-end-copy {
+            color: rgba(232, 239, 255, 0.74);
+            font-size: 14px;
+            white-space: nowrap;
+            justify-self: end;
+        }
+
+        /* ── SCROLL-TO-TOP ── */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(16px);
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s, box-shadow 0.3s;
+            z-index: 50;
+            box-shadow: 0 6px 20px rgba(26, 86, 219, .35);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(26, 86, 219, .45);
+        }
+
+        .scroll-top svg {
+            transition: transform 0.2s;
+        }
+
+        .scroll-top:hover svg {
+            transform: translateY(-2px);
+        }
+
+        /* ── SECTION DIVIDER ── */
+        .wave-divider {
+            line-height: 0;
+            background: var(--bg-soft);
+        }
+
+        .wave-divider.invert {
+            background: var(--bg);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .why-stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .why-layout {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .why-left>p {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 900px) {
+            :root {
+                --section-pad: 72px;
+            }
+
+            .about-grid,
+            .product-section,
+            .contact-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .product-section.reverse {
+                direction: ltr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .footer-modern .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-intro-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding-bottom: 2.5rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .site-end-strip-inner {
+                grid-template-columns: 1fr;
+                justify-items: start;
+            }
+
+            .site-end-links {
+                justify-content: flex-start;
+            }
+
+            .site-end-copy {
+                justify-self: start;
+            }
+
+            .filter-feature-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .standards-card {
+                width: 148px;
+                min-width: 148px;
+                height: 96px;
+            }
+
+            .glassware-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .glassware-feature-column {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .cta-trust-strip {
+                gap: 0;
+            }
+
+            .cta-trust-item {
+                padding: .5rem 1rem;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, .1);
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            :root {
+                --section-pad: 56px;
+            }
+
+            .why-stats-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .why-feat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .standards-strip {
+                padding: 22px 0 26px;
+            }
+
+            .standards-strip-inner {
+                padding: 0 1.2rem;
+            }
+
+            .standards-card {
+                width: 132px;
+                min-width: 132px;
+                height: 84px;
+                border-radius: 18px;
+            }
+
+            .standards-card img {
+                max-height: 46px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-modern {
+                padding-inline: 1.2rem;
+            }
+
+            .footer-modern .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+
+            .footer-intro-card p {
+                max-width: none;
+            }
+
+            .footer-modern .footer-bottom {
+                margin: 0 -1.2rem;
+            }
+
+            .footer-scroll-up {
+                right: 1.25rem;
+                width: 52px;
+                height: 52px;
+                font-size: 24px;
+            }
+
+            .site-end-strip-inner {
+                padding: 1.05rem 1.2rem 1.2rem;
+            }
+
+            .site-end-links {
+                gap: 0.6rem 1rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .inline-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .product-visual {
+                min-height: 280px;
+                padding: 20px;
+            }
+
+            .filter-feature-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: .8rem;
+            }
+
+            .glassware-feature-column {
+                grid-template-columns: 1fr;
+            }
+
+            .slide-arrow {
+                display: none;
+            }
+
+            .hero-stat-label {
+                display: none;
+            }
+
+            .hero-stat {
+                padding: 0 1rem;
+            }
+
+            .cta-trust-item {
+                font-size: 11px;
+            }
+
+            .scroll-top {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="page-loader">
+        <div class="loader-logo">Omsons</div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- CURSOR GLOW -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- SCROLL-TO-TOP -->
+    <button class="scroll-top" id="scrollTop" aria-label="Back to top">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 14V4M4 9L9 4L14 9" stroke="white" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <div class="nav-top-strip">
+        <div class="nav-top-inner">
+            <ul class="top-strip-links">
+                <li><a href="#">Blogs</a></li>
+                <li class="nav-dropdown">
+                    <a href="#" class="dropdown-toggle">Download</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Certificate</a></li>
+                        <li><a href="#">Export Catalog</a></li>
+                        <li><a href="#">Domestic Price List</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Media</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ── NAVIGATION ── -->
+    <nav id="mainNav">
+        <div class="nav-main">
+            <div class="nav-inner">
+                <a href="#" class="nav-logo-wrap">
+                    <img src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1779264138/omsons_t6lwp1.jpg"
+                        alt="Omsons Labs">
+                </a>
+                <div class="nav-divider"></div>
+                <ul class="nav-links" id="navLinks">
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-toggle">Glassware</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="https://omsonslabs.com/isi-marked-glassware/">ISI Marked Glassware</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="https://omsonslabs.com/laboratory-syringe-filters/">Filter</a></li>
+                    <li><a href="https://omsonslabs.com/instruments/">Instrument</a></li>
+                    <li><a href="https://omsonslabs.com/plasticware/">Plasticware</a></li>
+                    <li><a href="https://omsonslabs.com/hydrometers/">Hydrometer</a></li>
+                    <li><a href="https://omsonslabs.com/thermometers/">Thermometer</a></li>
+                    <li><a href="#">OEM</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button class="nav-search-btn" id="searchToggleBtn" aria-label="Search">
+                        <svg width="17" height="17" viewBox="0 0 18 18" fill="none">
+                            <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.6" />
+                            <path d="M11.5 11.5L16 16" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" />
+                        </svg>
+                    </button>
+                    <div class="navbar-search-wrap" id="navbarSearchWrap">
+                        <input type="text" class="navbar-search-box" id="navbarSearch" placeholder="Search products...">
+                        <button class="navbar-search-close" id="navbarSearchClose"
+                            aria-label="Close search"><span>&times;</span></button>
+                    </div>
+                    <a href="#contact" class="btn-catalog">
+                        Get Catalog
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a href="https://sap-prod-test.vercel.app/auth/login" target="_blank"
+                        class="btn-distributor">Distributor Login</a>
+                </div>
+                <button class="nav-hamburger" id="hamburgerBtn" aria-label="Menu">
+                    <svg width="22" height="22" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 5H17M3 10H17M3 15H17" stroke="#374151" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links">
+            <li><a href="#">Blogs</a></li>
+            <li class="mobile-nav-dropdown">
+                <a href="#" class="mobile-dropdown-toggle" id="mobileDownloadToggle">Download</a>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="#">Certificate</a></li>
+                    <li><a href="#">Export Catalog</a></li>
+                    <li><a href="#">Domestic Price List</a></li>
+                </ul>
+            </li>
+            <li><a href="#">Media</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li class="mobile-nav-dropdown">
+                <a href="#" class="mobile-dropdown-toggle" id="mobileGlasswareToggle">Glassware</a>
+                <ul class="mobile-dropdown-menu">
+                    <li><a href="https://omsonslabs.com/isi-marked-glassware/">ISI Marked Glassware</a></li>
+                </ul>
+            </li>
+            <li><a href="https://omsonslabs.com/laboratory-syringe-filters/">Filter</a></li>
+            <li><a href="https://omsonslabs.com/instruments/">Instrument</a></li>
+            <li><a href="https://omsonslabs.com/plasticware/">Plasticware</a></li>
+            <li><a href="https://omsonslabs.com/hydrometers/">Hydrometer</a></li>
+            <li><a href="https://omsonslabs.com/thermometers/">Thermometer</a></li>
+            <li><a href="#">OEM</a></li>
+        </ul>
+        <div class="mobile-nav-buttons">
+            <a href="#contact" class="mobile-btn-catalog">Get Catalog</a>
+            <a href="#" class="mobile-btn-distributor">Distributor Login</a>
+        </div>
+    </div>
+
+    <!-- ── HERO ── -->
+    <section class="hero-banner" id="home">
+        <div class="slides-container">
+            <div class="slide active"
+                style="--bg: url('https://res.cloudinary.com/dzrg0utcm/image/upload/v1782209863/ChatGPT_Image_Jun_23_2026_03_47_28_PM_w2xtl0.png')">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <div class="slide-badge">ISO Certified Manufacturer</div>
+                    <h1 class="slide-heading">Laboratory<br><span>Glassware</span></h1>
+                    <p class="slide-sub">Pure glass...<br>Precise results.</p>
+                </div>
+            </div>
+            <div class="slide"
+                style="--bg: url('https://res.cloudinary.com/dzrg0utcm/image/upload/v1782211209/ChatGPT_Image_Jun_23_2026_04_09_42_PM_pveohf.png')">
+                <div class="slide-overlay"></div>
+                <div class="slide-content" style="align-items:center;text-align:center;max-width:100%;">
+                    <div class="slide-badge">Precision Filtration</div>
+                    <h1 class="slide-heading">Laboratory<br><span>Filters</span></h1>
+                    <p class="slide-sub">Clog-free flow...<br>Consistent results.</p>
+                </div>
+            </div>
+            <div class="slide"
+                style="--bg: url('https://res.cloudinary.com/dzrg0utcm/image/upload/v1782210790/ChatGPT_Image_Jun_23_2026_04_02_55_PM_d42cev.png')">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <div class="slide-badge">Microprocessor Based</div>
+                    <h1 class="slide-heading">Laboratory<br><span>Instruments</span></h1>
+                    <p class="slide-sub">Smart instruments...<br>Smarter science.</p>
+                </div>
+            </div>
+        </div>
+        <button class="slide-arrow slide-prev" onclick="changeSlide(-1)" aria-label="Previous">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M13 4L7 10L13 16" stroke="white" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <button class="slide-arrow slide-next" onclick="changeSlide(1)" aria-label="Next">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M7 4L13 10L7 16" stroke="white" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+        <div class="slide-dots">
+            <button class="dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+            <button class="dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+            <button class="dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+        </div>
+        <div class="slide-progress">
+            <div class="slide-progress-bar" id="progressBar"></div>
+        </div>
+        <div class="hero-stats-strip">
+            <div class="hero-stat"><span class="hero-stat-num"><span class="count-up"
+                        data-target="700">0</span><em>+</em></span><span class="hero-stat-label">Distribution
+                    Channels</span></div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat"><span class="hero-stat-num"><span class="count-up"
+                        data-target="40">0</span><em>+</em></span><span class="hero-stat-label">Years of
+                    Experience</span></div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat"><span class="hero-stat-num"><span class="count-up" data-target="400"
+                        data-suffix="K">0</span><em>+</em></span><span class="hero-stat-label">Sq. Ft. Facility</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat"><span class="hero-stat-num"><span class="count-up"
+                        data-target="60">0</span><em>+</em></span><span class="hero-stat-label">Countries Served</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <section class="section" id="about">
+        <div class="section-inner">
+            <div class="about-grid">
+                <div class="about-text" data-reveal="fade-left">
+                    <p class="section-eyebrow">Who We Are</p>
+                    <h2 class="section-title">Laboratory Glassware<br>Manufacturer &amp; Suppliers</h2>
+                    <div class="about-features" data-stagger>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">🎛️</div><span>Custom Product Options</span>
+                        </div>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">🌍</div><span>Global Supply Chain</span>
+                        </div>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">✅</div><span>ISO Certified Quality</span>
+                        </div>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">🧪</div><span>Borosilicate 3.3 Glass</span>
+                        </div>
+                    </div>
+                    <p>Omsons Glassware Pvt Ltd is a trusted name in laboratory equipment, specialising in high-quality
+                        hydrometers, thermometers, and laboratory glassware. With decades of expertise, we bring
+                        precision-engineered products to research labs, industries, and scientific institutions
+                        worldwide.</p>
+                    <p>All products are made from premium borosilicate 3.3 glass, following international standards for
+                        accuracy, safety, and durability. We offer product customisation to meet specific client needs
+                        at special sizes, markings, and branding.</p>
+                    <div class="inline-stats" data-stagger>
+                        <div class="inline-stat">
+                            <div class="num"><span class="count-up" data-target="700">0</span><em>+</em></div>
+                            <div class="lbl">Products</div>
+                        </div>
+                        <div class="inline-stat">
+                            <div class="num"><span class="count-up" data-target="40">0</span><em>+</em></div>
+                            <div class="lbl">Years</div>
+                        </div>
+                        <div class="inline-stat">
+                            <div class="num"><span class="count-up" data-target="60">0</span><em>+</em></div>
+                            <div class="lbl">Countries</div>
+                        </div>
+                    </div>
+                    <div class="about-cta">
+                        <a href="#products" class="btn-primary">Explore Products</a>
+                        <a href="#contact" class="btn-outline">Download Catalog</a>
+                    </div>
+                </div>
+                <div class="about-img-wrap" data-reveal="fade-right"
+                    style="background-image: url('https://res.cloudinary.com/dzrg0utcm/image/upload/v1781515687/ChatGPT_Image_Jun_15_2026_02_57_51_PM_mm01xd.png'); background-size: contain; background-repeat: no-repeat; background-position: center;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── METRICS ── -->
+    <div class="metrics-bar">
+        <div class="metrics-message" data-reveal="fade-up">Quality Lab Solutions, <span>You Can Trust...</span></div>
+    </div>
+
+    <!-- ── SYRINGE FILTERS ── -->
+    <section class="section section-alt" id="filters" style="padding-bottom: 40px;">
+        <div class="section-inner">
+            <div class="product-section clickable-section"
+                data-href="https://omsonslabs.com/laboratory-syringe-filters/" role="link" tabindex="0"
+                aria-label="Open syringe filters and filter funnels page">
+                <div class="product-content" data-reveal="fade-left">
+                    <span class="sub-tag">Filtration Solutions</span>
+                    <h2>Syringe Filters &amp; Filter Funnels</h2>
+                    <div class="read-more-wrap">
+                        <div class="read-more-text collapsed" id="rm-filters">
+                            <p>High-quality Syringe Filters and Filter Funnels designed for reliable and efficient
+                                laboratory use. Known for precision engineering and strict quality control, each product
+                                offers excellent chemical resistance, strong membrane integrity, and consistent
+                                filtration performance.</p>
+                            <p>Our syringe filters provide clog-free flow, while the filter funnels are durable, easy to
+                                handle, and compatible with various filter papers.</p>
+                        </div>
+                        <button class="read-more-btn">Read more ↓</button>
+                    </div>
+                    <div class="filter-feature-grid" data-stagger>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947135/1_Broad_Compatibilty_001_cg8twg.png"
+                                alt="Broad compatibility"><span>Broad Compatibility</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947135/2_Reliable_Sterilization_001_o8kybd.png"
+                                alt="Reliable sterilization"><span>Reliable Sterilization</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947135/3_High_Throughput_001_m0jjni.png"
+                                alt="High throughput"><span>High Throughput</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947135/5_Wide_Applications_001_p5c8wi.png"
+                                alt="Wide application"><span>Wide Application</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947136/6_Trusted_Quality_001_wvszfe.png"
+                                alt="Trusted quality"><span>Trusted Quality</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947135/4_Multi-Layered_001_r6vylv.png"
+                                alt="Multi layered"><span>Multi Layered</span></div>
+                    </div>
+                    <a href="https://omsonslabs.com/laboratory-syringe-filters/" class="card-link" target="_blank">Learn
+                        More <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></a>
+                </div>
+                <div class="product-visual bg-white" data-reveal="fade-right">
+                    <div class="filter-visual-stack">
+                        <img class="filter-visual-main"
+                            src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781946533/Homepage_Filters_001_uwevgr.jpg"
+                            alt="Omsons syringe filters">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── LABORATORY INSTRUMENTS ── -->
+    <section class="section" id="instruments" style="padding-top: 40px; padding-bottom: 60px;">
+        <div class="section-inner">
+            <div class="product-section clickable-section" data-href="https://omsonslabs.com/laboratory-equipment/"
+                role="link" tabindex="0" aria-label="Open laboratory instruments page">
+                <div class="product-visual bg-white" data-reveal="fade-left"
+                    style="background-image: url('https://res.cloudinary.com/dzrg0utcm/image/upload/v1781516600/ChatGPT_Image_Jun_15_2026_03_13_08_PM_bi9w9y.png'); background-size: contain; background-repeat: no-repeat; background-position: center;">
+                </div>
+                <div class="product-content" data-reveal="fade-right">
+                    <span class="sub-tag">Microprocessor Based</span>
+                    <h2>Laboratory Instruments Manufacturer</h2>
+                    <p>Omsons Glassware Pvt Ltd offers a comprehensive range of microprocessor-based lab top instruments
+                        designed to be smart, reliable, and user-friendly. These apparatus help laboratories perform
+                        tasks more accurately and efficiently with minimal effort.</p>
+                    <div class="about-features" style="margin-top:1rem;" data-stagger>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">🔥</div><span>Hot Plates</span>
+                        </div>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">🌀</div><span>Magnetic Stirrers</span>
+                        </div>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">⚡</div><span>Vortex Mixers</span>
+                        </div>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">💨</div><span>Glassware Dryers</span>
+                        </div>
+                    </div>
+                    <div class="filter-feature-grid" data-stagger>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947753/1_Microproessor_Based_001_wkkix4.png"
+                                alt="Microprocessor"><span>Microprocessor</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947754/2_Integrated_Thermal_Safety_001_o1vht1.png"
+                                alt="Thermal safety"><span>Integrated Thermal Safety</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947754/3_LED_Indicators_001_yppnqk.png"
+                                alt="LED indicator"><span>LED Indicator</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947754/6_Compact_Design_001_typrab.png"
+                                alt="Compact design"><span>Compact Design</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947754/4_User_Firiendly_001_d5iugc.png"
+                                alt="User friendly"><span>User Friendly</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781947755/5_100_PAT_Tested_001_rhudpw.png"
+                                alt="PAT tested"><span>100% PAT Tested</span></div>
+                    </div>
+                    <a href="https://omsonslabs.com/laboratory-equipment/" class="card-link" style="margin-top:1.25rem;"
+                        target="_blank">Learn More <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── LABORATORY PLASTICWARE ── -->
+    <section class="section section-alt" id="plasticware" style="padding-top: 48px; padding-bottom: 48px;">
+        <div class="section-inner">
+            <div class="product-section clickable-section" data-href="https://omsonslabs.com/laboratory-plasticware/"
+                role="link" tabindex="0" aria-label="Open laboratory plasticware page">
+                <div class="product-content" data-reveal="fade-left">
+                    <span class="sub-tag">QR-Coded Plasticware</span>
+                    <h2>Laboratory Plasticware Manufacturer</h2>
+                    <p>Omsons Glassware Pvt Ltd offers an extensive range of durable and high-quality <a
+                            href="https://omsonslabs.com/product-category/plasticware/" target="_blank">laboratory
+                            plasticware</a>, now enhanced with QR codes for smarter and more efficient lab operations.
+                        Our plasticware range includes measuring cylinders, beakers, bottles, funnels, wash bottles, and
+                        sample containers, each designed to meet international quality standards.</p>
+                    <p>Every equipment comes with a unique QR code that provides instant access to important information
+                        like product specifications, usage guidelines, batch numbers, safety data sheets, and digital
+                        certificates.</p>
+                    <p>With QR-coded plasticware, we help laboratories save time, reduce paperwork, and stay compliant,
+                        making lab work more reliable, traceable, and future-ready.</p>
+                    <div class="filter-feature-grid" data-stagger>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781949202/1_PP-PMP-LDPE-HDPE_001_iuwg0a.png"
+                                alt="PP PMP"><span>PP/PMP/LDPE/HDPE</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781949203/3_Leak_Proof_003_nfr7kc.png"
+                                alt="Leak proof"><span>Leak Proof</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781949202/2_Highly_Durable_001_wql4jb.png"
+                                alt="Highly durable"><span>Highly Durable</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781949203/4_QR_Coded_001_x8zq9k.png"
+                                alt="QR coded"><span>QR Coded</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781949203/5_Light_Weight_001_isxize.png"
+                                alt="Light weight"><span>Light Weight</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781949204/6_Shatter_Proof_001_r85hum.png"
+                                alt="Shatter proof"><span>Shatter Proof</span></div>
+                    </div>
+                    <a href="https://omsonslabs.com/laboratory-plasticware/" class="card-link"
+                        style="margin-top:1.25rem;" target="_blank">Learn More <svg width="14" height="14"
+                            viewBox="0 0 14 14" fill="none">
+                            <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></a>
+                </div>
+                <div class="product-visual bg-white" data-reveal="zoom-in"
+                    style="background-image: url('https://res.cloudinary.com/dzrg0utcm/image/upload/v1781517599/ChatGPT_Image_Jun_15_2026_01_47_34_PM_ptcpri.png'); background-size: contain; background-repeat: no-repeat; background-position: center;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── THERMOMETER ── -->
+    <section class="section" id="thermometers" style="padding-top: 48px; padding-bottom: 48px;">
+        <div class="section-inner">
+            <div class="product-section clickable-section" data-href="https://omsonslabs.com/laboratory-thermometer/"
+                role="link" tabindex="0" aria-label="Open laboratory thermometer page">
+                <div class="product-content" data-reveal="fade-left">
+                    <span class="sub-tag">Temperature Measurement</span>
+                    <h2>Laboratory Thermometer Manufacturer</h2>
+                    <p>Omsons Labs is leading the way in reliable temperature measurement. With our laboratory glass
+                        thermometers, we offer precision monitoring across various fields — from pharmaceuticals to food
+                        processing.</p>
+                    <div class="filter-feature-grid" data-stagger>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948192/1_Easy_to_Read_Scale_001_t5hkar.png"
+                                alt="Easy to read"><span>Easy To Read Scale</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948192/2_Chemical_Resistant_001_zhjhbp.png"
+                                alt="Chemical resistant"><span>Chemical Resistant</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948192/3_High_Acccuracy_001_pyn0wr.png"
+                                alt="High accuracy"><span>High Accuracy</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948193/4_Individually_Calibrated_001_vyirsr.png"
+                                alt="Individually calibrated"><span>Individually Calibrated</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948193/5_Excellent_Clarity_001_o8oaeo.png"
+                                alt="Excellent quality"><span>Excellent Quality</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948193/6_Wide_Temperature_Range_001_olpavb.png"
+                                alt="Wide temperature"><span>Wide Temperature</span></div>
+                    </div>
+                    <a href="https://omsonslabs.com/laboratory-thermometer/" class="card-link"
+                        style="margin-top:1.25rem;" target="_blank">Learn More <svg width="14" height="14"
+                            viewBox="0 0 14 14" fill="none">
+                            <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></a>
+                </div>
+                <div class="product-visual no-bg" data-reveal="zoom-in"
+                    style="background-image: url('https://res.cloudinary.com/dzrg0utcm/image/upload/v1780480469/1_equrf4.png'); background-size: contain; background-repeat: no-repeat; background-position: center;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── GLASS HYDROMETER ── -->
+    <section class="section section-alt" id="hydrometers" style="padding-top: 48px; padding-bottom: 48px;">
+        <div class="section-inner">
+            <div class="product-section clickable-section" data-href="https://omsonslabs.com/glass-hydrometer/"
+                role="link" tabindex="0" aria-label="Open glass hydrometer page">
+                <div class="product-visual bg-white" data-reveal="zoom-in"
+                    style="background-image: url('https://res.cloudinary.com/dzrg0utcm/image/upload/v1781517084/ChatGPT_Image_Jun_15_2026_03_21_12_PM_vjmanl.png'); background-size: contain; background-repeat: no-repeat; background-position: center;">
+                </div>
+                <div class="product-content" data-reveal="fade-right">
+                    <span class="sub-tag">Density Measurement</span>
+                    <h2>Glass Hydrometer Manufacturer</h2>
+                    <p>At Omsons Lab, precision is the key to laboratory experiments. Our glass hydrometers are
+                        precision instruments designed to measure liquid density with far-reaching applications across
+                        pharmaceuticals, food processing, petroleum, and quality control.</p>
+                    <div class="about-features" style="margin-top:1rem;" data-stagger>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">⚗️</div><span>Specific Gravity</span>
+                        </div>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">📊</div><span>Density Measurement</span>
+                        </div>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">📏</div><span>Calibrated Scales</span>
+                        </div>
+                        <div class="about-feat">
+                            <div class="about-feat-icon">🔬</div><span>Borosilicate Glass</span>
+                        </div>
+                    </div>
+                    <div class="filter-feature-grid" data-stagger>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948525/1_Easy_to_Read_Scale_001_ozxnrx.png"
+                                alt="Easy to read"><span>Easy To Read Scale</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948526/2_Chemical_Resistant_001_i6ct6g.png"
+                                alt="Chemical resistant"><span>Chemical Resistant</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948526/3_High_Acccuracy_001_cbriev.png"
+                                alt="High accuracy"><span>High Accuracy</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948527/4_Individually_Calibrated_001_pkgjst.png"
+                                alt="Individually calibrated"><span>Individually Calibrated</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948527/5_Multiple_Range_001_kaaqgn.png"
+                                alt="Multiple range"><span>Multiple Range</span></div>
+                        <div class="filter-feature-card"><img
+                                src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781948527/6_Dimansional_Stability_001_vvykms.png"
+                                alt="Dimensional stability"><span>Dimensional Stability</span></div>
+                    </div>
+                    <a href="https://omsonslabs.com/glass-hydrometer/" class="card-link" target="_blank">Learn More <svg
+                            width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path d="M2 7H12M8 3L12 7L8 11" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PRODUCTS OVERVIEW ── -->
+    <section class="standards-strip" aria-label="Compliance standards">
+        <div class="standards-strip-inner">
+            <div class="standards-strip-head" data-reveal="fade-up">
+                <p>Global Benchmarks</p>
+                <h3>Built Around International Testing Standards</h3>
+            </div>
+            <div class="standards-marquee">
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/astm-rjr8rhogh339vnjtf93000z4qrlmx0kow93mla1la8.png"
+                        alt="ASTM"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/din-rjr8rhogh339vnjtf93000z4qrlmx0kow93mla1la8.png"
+                        alt="DIN"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/en-rjr8rimanx4k79ig9rhmkiqlc5h04pof8dr42k0740.png"
+                        alt="EN"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/ISI-1-rjr8rp75zrdkgj8w7cc0jz2thukkmlejlabifhqfwg.png"
+                        alt="ISI"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/iso-rjr8rq506leus57j1uqn4gua38fxuai9xeyzwrp1q8.png"
+                        alt="ISO"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/usp-rjr8rs0ok9hffd4sqvjw9gd7a06o9opqlo9yvbm9ds.png"
+                        alt="USP"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/astm-rjr8rhogh339vnjtf93000z4qrlmx0kow93mla1la8.png"
+                        alt="ASTM"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/din-rjr8rhogh339vnjtf93000z4qrlmx0kow93mla1la8.png"
+                        alt="DIN"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/en-rjr8rimanx4k79ig9rhmkiqlc5h04pof8dr42k0740.png"
+                        alt="EN"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/ISI-1-rjr8rp75zrdkgj8w7cc0jz2thukkmlejlabifhqfwg.png"
+                        alt="ISI"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/iso-rjr8rq506leus57j1uqn4gua38fxuai9xeyzwrp1q8.png"
+                        alt="ISO"></div>
+                <div class="standards-card"><img
+                        src="https://omsonslabs.com/wp-content/uploads/elementor/thumbs/usp-rjr8rs0ok9hffd4sqvjw9gd7a06o9opqlo9yvbm9ds.png"
+                        alt="USP"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="products" style="padding-top: 48px; padding-bottom: 40px;">
+        <div class="section-inner">
+            <div class="section-header center" data-reveal="fade-up">
+                <p class="section-eyebrow">Our Product Range</p>
+                <h2 class="section-title">Everything Your Lab Needs</h2>
+                <p class="section-sub">From precision glassware to advanced instruments — a complete ecosystem for
+                    laboratory excellence.</p>
+            </div>
+            <div class="glassware-showcase clickable-section" data-stagger
+                data-href="https://omsonslabs.com/laboratory-glassware/" role="link" tabindex="0"
+                aria-label="Open laboratory glassware page">
+                <div class="glassware-feature-column">
+                    <div class="filter-feature-card"><img
+                            src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781951005/1_Boro_3.3_Glass_001_dxhpte.png"
+                            alt="Boro 3.3 glass"><span>Boro 3.3 Glass</span></div>
+                    <div class="filter-feature-card"><img
+                            src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781951003/2_Chemical_Resistant_001_ijgq8r.png"
+                            alt="Chemical resistant"><span>Chemical Resistant</span></div>
+                    <div class="filter-feature-card"><img
+                            src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781951003/3_Thermal_Shock_Resistant_001_kpu4ov.png"
+                            alt="Thermal shock"><span>Thermal Shock</span></div>
+                </div>
+                <div class="glassware-main-card">
+                    <img class="glassware-main-image"
+                        src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781515687/ChatGPT_Image_Jun_15_2026_02_57_51_PM_mm01xd.png"
+                        alt="Laboratory Glassware">
+                    <h3>Laboratory Glassware</h3>
+                    <p>Precision-crafted borosilicate 3.3 glassware for every lab application — beakers, flasks,
+                        cylinders, burettes, and more. Each item is manufactured to DIN, EN, ISO, and USP standards
+                        ensuring accuracy and safety.</p>
+                </div>
+                <div class="glassware-feature-column">
+                    <div class="filter-feature-card"><img
+                            src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781951004/4_Acid_Proof_Print_001_th65aq.png"
+                            alt="Acid proof"><span>Acid Proof</span></div>
+                    <div class="filter-feature-card"><img
+                            src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781951005/5_Excellent_Clarity_001_hqz0vp.png"
+                            alt="Excellent clarity"><span>Excellent Clarity</span></div>
+                    <div class="filter-feature-card"><img
+                            src="https://res.cloudinary.com/dzrg0utcm/image/upload/v1781951004/6_QR_Coded_001_vjchxm.png"
+                            alt="QR coded"><span>QR Coded</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── WHY CHOOSE OMSONS ── -->
+    <section class="why-section" id="why">
+        <div class="section-inner" style="position:relative;z-index:1;">
+            <div class="why-stats-row" data-stagger>
+                <div class="why-stat-card">
+                    <div class="why-stat-num"><span class="count-up" data-target="40">0</span><em>+</em></div>
+                    <div class="why-stat-label">Years Experience</div>
+                </div>
+                <div class="why-stat-card">
+                    <div class="why-stat-num"><span class="count-up" data-target="700">0</span><em>+</em></div>
+                    <div class="why-stat-label">Distribution Partners</div>
+                </div>
+                <div class="why-stat-card">
+                    <div class="why-stat-num"><span class="count-up" data-target="60">0</span><em>+</em></div>
+                    <div class="why-stat-label">Countries Served</div>
+                </div>
+                <div class="why-stat-card">
+                    <div class="why-stat-num"><span class="count-up" data-target="1" data-suffix="M">0</span><em>+</em>
+                    </div>
+                    <div class="why-stat-label">Products Delivered</div>
+                </div>
+            </div>
+            <div class="why-layout">
+                <div class="why-left" data-reveal="fade-left">
+                    <p class="section-eyebrow">Why Leading Laboratories Choose Omsons</p>
+                    <h2>Why Laboratories <span>Worldwide</span><br>Trust Omsons</h2>
+                    <p>With over four decades of manufacturing excellence, Omsons delivers laboratory solutions trusted
+                        by research institutes, universities, healthcare facilities, and industrial laboratories
+                        worldwide.</p>
+                    <div class="why-trust-badges">
+                        <span class="trust-badge">Precision</span>
+                        <span class="trust-badge">Global Reach</span>
+                        <span class="trust-badge">Certified Quality</span>
+                        <span class="trust-badge">Fast Delivery</span>
+                    </div>
+                </div>
+                <div class="why-right" data-reveal="fade-right">
+                    <div class="why-feat-grid" data-stagger>
+                        <div class="why-feat-card">
+                            <span class="why-feat-emoji">🎯</span>
+                            <h4>Precision Manufacturing</h4>
+                            <p>Built to international tolerance standards for consistent and repeatable results in every
+                                lab application.</p>
+                        </div>
+                        <div class="why-feat-card">
+                            <span class="why-feat-emoji">🌎</span>
+                            <h4>Trusted Worldwide</h4>
+                            <p>Supplying laboratories, universities, and industries in 60+ countries across every
+                                continent.</p>
+                        </div>
+                        <div class="why-feat-card">
+                            <span class="why-feat-emoji">✅</span>
+                            <h4>ISO &amp; CE Certified</h4>
+                            <p>Every product undergoes rigorous quality testing before shipment — no exceptions, no
+                                compromises.</p>
+                        </div>
+                        <div class="why-feat-card">
+                            <span class="why-feat-emoji">🚚</span>
+                            <h4>Reliable Delivery</h4>
+                            <p>Strong distribution network of 700+ partners ensuring timely supply across global
+                                markets.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <div class="cta-section">
+        <div class="cta-particles" id="ctaParticles"></div>
+        <div class="cta-inner" data-reveal="zoom-in">
+            <div class="cta-eyebrow">Global Leader in Laboratory Solutions</div>
+            <h2>Equip Your Laboratory<br><span>with Confidence</span></h2>
+            <p>Explore our complete range of laboratory glassware, plasticware, filtration products, and scientific
+                consumables trusted by researchers worldwide.</p>
+            <div class="cta-btns">
+                <a href="#" class="btn-white">Download Catalogue</a>
+                <a href="#contact" class="btn-white">Request Quote</a>
+                <a href="#contact" class="btn-outline-hero">Become a Distributor</a>
+            </div>
+            <div class="cta-trust-strip">
+                <div class="cta-trust-item">ISO Certified</div>
+                <div class="cta-trust-item">40+ Years Experience</div>
+                <div class="cta-trust-item">60+ Countries</div>
+                <div class="cta-trust-item">Global Distribution Network</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── CONTACT ── -->
+    <section class="contact-section" id="contact">
+        <div class="contact-inner">
+            <div class="contact-info" data-reveal="fade-left">
+                <p class="section-eyebrow">Get In Touch</p>
+                <h2>Let's Work Together</h2>
+                <p>Whether you're looking to place an order, request a custom product, or become a dealer — our team is
+                    ready to assist you.</p>
+                <div class="contact-detail">
+                    <div class="contact-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path
+                                d="M2 4C2 3.45 2.45 3 3 3H13C13.55 3 14 3.45 14 4V12C14 12.55 13.55 13 13 13H3C2.45 13 2 12.55 2 12V4Z"
+                                stroke="#1A56DB" stroke-width="1.5" />
+                            <path d="M2 4L8 8.5L14 4" stroke="#1A56DB" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <span><a href="mailto:info@omsonslabs.com">info@omsonslabs.com</a></span>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path
+                                d="M3 2.5C3 2.22 3.22 2 3.5 2H5.06C5.3 2 5.51 2.16 5.57 2.39L6.3 5.12C6.36 5.35 6.26 5.6 6.06 5.72L4.96 6.37C5.7 8.04 7.1 9.34 8.63 10.04L9.28 8.94C9.4 8.74 9.65 8.64 9.88 8.7L12.61 9.43C12.84 9.49 13 9.7 13 9.94V11.5C13 11.78 12.78 12 12.5 12H11.5C7.36 12 4 8.64 4 4.5V3.5"
+                                stroke="#1A56DB" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <span>Domestic: <a href="tel:+919634702156">+91 9634 702156</a><br>Exports: <a
+                            href="tel:+919990025102">+91 9990 025102</a></span>
+                </div>
+                <div class="contact-detail">
+                    <div class="contact-icon">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path
+                                d="M8 1.5C5.52 1.5 3.5 3.52 3.5 6C3.5 9.5 8 14.5 8 14.5C8 14.5 12.5 9.5 12.5 6C12.5 3.52 10.48 1.5 8 1.5ZM8 7.5C7.17 7.5 6.5 6.83 6.5 6C6.5 5.17 7.17 4.5 8 4.5C8.83 4.5 9.5 5.17 9.5 6C9.5 6.83 8.83 7.5 8 7.5Z"
+                                stroke="#1A56DB" stroke-width="1.5" />
+                        </svg>
+                    </div>
+                    <span>Khurpi Kalan to Saproon Road, Village Paproon, Solan District, Haryana 133004</span>
+                </div>
+                <div style="margin-top:2.5rem;">
+                    <p
+                        style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9CA3AF;margin-bottom:.75rem;">
+                        About Us</p>
+                    <p style="font-size:13.5px;color:var(--text-muted);line-height:1.65;">OMSONS — State-of-the-line
+                        Microprocessor lab facility is spread across 400,000+ square meters, making it one of the
+                        largest pioneering companies producing Laboratory Glassware, Hydrometers, and Thermometers for
+                        40+ years at our manufacturing plant in India.</p>
+                </div>
+            </div>
+            <div class="contact-form" data-reveal="fade-right">
+                <h3>Quick Enquiry</h3>
+                <div class="form-row">
+                    <div class="form-group"><label>Your Name</label><input type="text" placeholder="First name"></div>
+                    <div class="form-group"><label>Company</label><input type="text" placeholder="Company name"></div>
+                </div>
+                <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com">
+                </div>
+                <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 00000 00000"></div>
+                <div class="form-group">
+                    <label>Select Country</label>
+                    <select>
+                        <option>India</option>
+                        <option>United States</option>
+                        <option>United Kingdom</option>
+                        <option>Germany</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Product Interest</label>
+                    <select>
+                        <option>Laboratory Glassware</option>
+                        <option>Hydrometers</option>
+                        <option>Thermometers</option>
+                        <option>Instruments</option>
+                        <option>Syringe Filters</option>
+                        <option>Plasticware</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Message (Optional)</label><textarea
+                        placeholder="Tell us about your requirement..."></textarea></div>
+                <button class="btn-submit" type="button">Submit Enquiry →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer-modern">
+        <div class="footer-inner">
+            <div class="footer-intro-grid" data-stagger>
+                <div class="footer-intro-card">
+                    <h4>The Brand For Your Laboratory</h4>
+                    <p>As an independent family business based in India, OMSONS has been a trusted partner and reference
+                        in the laboratory for over 40 years. OMSONS develops, manufactures and distributes innovative
+                        laboratory equipment of premium quality.</p>
+                </div>
+                <div class="footer-intro-card">
+                    <h4>Consultation &amp; Application Support</h4>
+                    <p>From liquid handling to life science consumables to pipetting robots, discover the diverse
+                        products available for laboratory applications from OMSONS. We offer consultation and
+                        application support at the highest level.</p>
+                </div>
+                <div class="footer-intro-card">
+                    <h4>Work Easily And Efficiently</h4>
+                    <p>At OMSONS, our goal is to make your laboratory work easier, faster, and more efficient whether
+                        you're working in biopharma, analytics, or chemical fields.</p>
+                </div>
+            </div>
+            <div class="footer-grid" data-stagger>
+                <div class="footer-col footer-about">
+                    <h4>About Us</h4>
+                    <p>OMSONS' top-of-the-line facility is spread across 24800 square meters, making it one of the
+                        largest pioneering companies that have been producing Laboratory Glassware, Hydrometers, and
+                        Thermometers for the past 40+ years at our manufacturing plant in India.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-btn" aria-label="Facebook">f</a>
+                        <a href="#" class="social-btn" aria-label="Instagram">◎</a>
+                        <a href="#" class="social-btn" aria-label="Twitter">t</a>
+                        <a href="#" class="social-btn" aria-label="X">X</a>
+                        <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Get Dealership</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#glassware">Laboratory Glassware</a></li>
+                        <li><a href="#plasticware">Plasticware</a></li>
+                        <li><a href="#filters">Syringe Filters</a></li>
+                        <li><a href="#instruments">Instruments</a></li>
+                        <li><a href="#thermometers">Thermometers</a></li>
+                        <li><a href="#hydrometers">Hydrometers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get In Touch</h4>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">📍</div>
+                        <div class="footer-contact-copy">Khuda Kalan to Sapehra Road, Village: Sapehra P.O. - Pilkhani
+                            Ambala Cantt, Haryana 133104</div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">✉</div>
+                        <div class="footer-contact-copy"><a href="mailto:info@omsonslabs.com">info@omsonslabs.com</a>
+                        </div>
+                    </div>
+                    <div class="footer-contact-group">
+                        <strong>Domestic (India)</strong>
+                    </div>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">☎</div>
+                        <div class="footer-contact-copy">+91 9034 252518</div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">☎</div>
+                        <div class="footer-contact-copy">+91 9813 163495</div>
+                    </div>
+                    <div class="footer-contact-group">
+                        <strong>Exports (Other)</strong>
+                    </div>
+                    <div class="footer-contact-item">
+                        <div class="footer-contact-icon">☎</div>
+                        <div class="footer-contact-copy">+91 999 2525 018</div>
+                    </div>
+                </div>
+                <!-- <div class="footer-col">
+                        <h4>Quick Enquiry</h4>
+                        <form class="footer-enquiry-form">
+                            <input type="text" placeholder="Your Name">
+                            <input type="text" placeholder="Your Phone Number">
+                            <input type="email" placeholder="Your E-mail Address">
+                            <input type="text" placeholder="Your Country">
+                            <button class="footer-submit" type="button">Submit</button>
+                        </form>
+                    </div> -->
+            </div>
+            <div class="footer-bottom">
+                <button class="footer-scroll-up" type="button" aria-label="Back to top">⌃</button>
+                <p>© 2026 Omsons Glassware Pvt Ltd. All Rights Reserved.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-btn" aria-label="Facebook">f</a>
+                    <a href="#" class="social-btn" aria-label="Instagram">in</a>
+                    <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <section class="site-end-strip" aria-label="Payment methods and legal links">
+        <div class="site-end-strip-inner">
+            <div class="site-end-left">
+                <div class="site-end-payments">
+                    <span class="site-end-badge">PayPal</span>
+                    <span class="site-end-badge">VISA</span>
+                    <span class="site-end-badge">MC</span>
+                    <span class="site-end-badge">Mastercard</span>
+                </div>
+                <p class="site-end-note">Note: Our offer is directed exclusively to traders.</p>
+            </div>
+            <div class="site-end-links">
+                <!-- <a href="#">Transferpette</a> -->
+                <a href="#">Complaint</a>
+                <a href="#">Terms &amp; Conditions</a>
+                <a href="#">Privacy Statement</a>
+                <!-- <a href="#">Imprint</a> -->
+                <a href="#">Disclaimer</a>
+                <a href="#">Cookie Settings</a>
+            </div>
+            <div class="site-end-copy">© 2026 OMSONS</div>
+        </div>
+    </section>
+
+    <script>
+        /* ═══════════════════════════════════════
+        PAGE LOADER
+        ═══════════════════════════════════════ */
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('page-loader').classList.add('hidden');
+            }, 250);
+        });
+
+        /* ═══════════════════════════════════════
+        CURSOR GLOW
+        ═══════════════════════════════════════ */
+        const glow = document.getElementById('cursorGlow');
+        let glowX = 0, glowY = 0, mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+        function animateCursor() {
+            glowX += (mouseX - glowX) * 0.08;
+            glowY += (mouseY - glowY) * 0.08;
+            glow.style.left = glowX + 'px';
+            glow.style.top = glowY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        /* ═══════════════════════════════════════
+        SLIDER
+        ═══════════════════════════════════════ */
+        const SLIDE_DURATION = 5000;
+        let current = 0, timer = null, progressTimer = null, progressStart = null;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const progressBar = document.getElementById('progressBar');
+
+        function goToSlide(index) {
+            slides[current].classList.remove('active');
+            slides[current].classList.add('prev');
+            const old = current;
+            setTimeout(() => slides[old].classList.remove('prev'), 1000);
+            dots[current].classList.remove('active');
+            current = index;
+            slides[current].classList.add('active');
+            dots[current].classList.add('active');
+            resetProgress();
+        }
+        function changeSlide(dir) { goToSlide((current + dir + slides.length) % slides.length); }
+        function resetProgress() {
+            clearTimeout(timer); cancelAnimationFrame(progressTimer);
+            progressBar.style.width = '0%';
+            progressStart = performance.now();
+            requestAnimationFrame(animateProgress);
+            timer = setTimeout(() => changeSlide(1), SLIDE_DURATION);
+        }
+        function animateProgress(ts) {
+            const pct = Math.min(((ts - progressStart) / SLIDE_DURATION) * 100, 100);
+            progressBar.style.width = pct + '%';
+            if (pct < 100) progressTimer = requestAnimationFrame(animateProgress);
+        }
+        resetProgress();
+
+        const banner = document.querySelector('.hero-banner');
+        banner.addEventListener('mouseenter', () => { clearTimeout(timer); cancelAnimationFrame(progressTimer); });
+        banner.addEventListener('mouseleave', () => {
+            const elapsed = (parseFloat(progressBar.style.width) / 100) * SLIDE_DURATION;
+            progressStart = performance.now() - elapsed;
+            requestAnimationFrame(animateProgress);
+            timer = setTimeout(() => changeSlide(1), SLIDE_DURATION - elapsed);
+        });
+        let touchStartX = 0;
+        banner.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX, { passive: true });
+        banner.addEventListener('touchend', e => { const diff = touchStartX - e.changedTouches[0].clientX; if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1); });
+
+        /* ═══════════════════════════════════════
+        NAV — SEARCH
+        ═══════════════════════════════════════ */
+        const navSearchBtn = document.querySelector('.nav-search-btn');
+        const navRight = document.querySelector('.nav-right');
+        const navbarSearchWrap = document.getElementById('navbarSearchWrap');
+        const navbarSearch = document.getElementById('navbarSearch');
+        const navbarSearchClose = document.getElementById('navbarSearchClose');
+
+        function openNavbarSearch() { navRight.classList.add('search-active'); navbarSearchWrap.classList.add('active'); navbarSearch.focus(); }
+        function closeNavbarSearch() { navRight.classList.remove('search-active'); navbarSearchWrap.classList.remove('active'); navbarSearch.value = ''; }
+
+        navSearchBtn.addEventListener('click', e => {
+            e.preventDefault(); e.stopPropagation();
+            navRight.classList.contains('search-active') ? closeNavbarSearch() : openNavbarSearch();
+        });
+        navbarSearchClose.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closeNavbarSearch(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && navRight.classList.contains('search-active')) closeNavbarSearch(); });
+        document.addEventListener('click', e => { if (navRight.classList.contains('search-active') && !navRight.contains(e.target)) closeNavbarSearch(); });
+
+        /* ── NAV SCROLL STATE ── */
+        const mainNav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            const cs = window.scrollY;
+            mainNav.classList.toggle('scrolled', cs > 50);
+            scrollTopBtn.classList.toggle('visible', cs > 400);
+        });
+
+        /* ── HAMBURGER ── */
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        hamburgerBtn.addEventListener('click', () => { mobileMenu.classList.toggle('active'); hamburgerBtn.classList.toggle('active'); });
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', e => {
+                if (link.classList.contains('mobile-dropdown-toggle')) { e.preventDefault(); link.parentElement.classList.toggle('open'); }
+                else if (!link.parentElement.classList.contains('mobile-nav-dropdown')) { mobileMenu.classList.remove('active'); hamburgerBtn.classList.remove('active'); }
+            });
+        });
+        document.addEventListener('click', e => {
+            if (!mobileMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) { mobileMenu.classList.remove('active'); hamburgerBtn.classList.remove('active'); }
+        });
+
+        const footerScrollUp = document.querySelector('.footer-scroll-up');
+        if (footerScrollUp) {
+            footerScrollUp.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        /* ── CLICKABLE SECTIONS ── */
+        document.querySelectorAll('.clickable-section[data-href]').forEach(section => {
+            const go = () => window.location.href = section.dataset.href;
+            section.addEventListener('click', e => { if (!e.target.closest('a,button,input,select,textarea,summary,[role="button"]')) go(); });
+            section.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+        });
+
+        /* ═══════════════════════════════════════
+        SCROLL-TO-TOP
+        ═══════════════════════════════════════ */
+        const scrollTopBtn = document.getElementById('scrollTop');
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        /* ═══════════════════════════════════════
+        SCROLL REVEAL — per-element delay
+        ═══════════════════════════════════════ */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.dataset.delay || 0;
+                    setTimeout(() => entry.target.classList.add('is-visible'), Number(delay));
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
+
+        document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+            el.dataset.delay = Math.min(i * 20, 120);
+            revealObserver.observe(el);
+        });
+
+        /* ═══════════════════════════════════════
+        STAGGER REVEAL
+        ═══════════════════════════════════════ */
+        const staggerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    Array.from(entry.target.children).forEach((child, i) => {
+                        setTimeout(() => child.classList.add('is-visible'), i * 45);
+                    });
+                    staggerObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
+        document.querySelectorAll('[data-stagger]').forEach(el => staggerObserver.observe(el));
+
+        /* ═══════════════════════════════════════
+        COUNT-UP ANIMATION
+        ═══════════════════════════════════════ */
+        function animateCount(el) {
+            const target = parseInt(el.dataset.target, 10);
+            const suffix = el.dataset.suffix || '';
+            const duration = 1800;
+            const start = performance.now();
+            function step(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.round(eased * target) + suffix;
+                if (progress < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.count-up').forEach(animateCount);
+                    countObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.4 });
+        document.querySelectorAll('.hero-stats-strip, .inline-stats, .why-stats-row').forEach(el => countObserver.observe(el));
+
+        /* ═══════════════════════════════════════
+        CTA FLOATING PARTICLES
+        ═══════════════════════════════════════ */
+        const container = document.getElementById('ctaParticles');
+        for (let i = 0; i < 18; i++) {
+            const p = document.createElement('div');
+            p.className = 'cta-particle';
+            const size = Math.random() * 60 + 20;
+            p.style.cssText = `
+                width:${size}px; height:${size}px;
+                left:${Math.random() * 100}%;
+                bottom: -${size}px;
+                animation-duration: ${Math.random() * 12 + 8}s;
+                animation-delay: ${Math.random() * 8}s;
+            `;
+            container.appendChild(p);
+        }
+
+        /* ═══════════════════════════════════════
+        MAGNETIC CARD EFFECT (subtle tilt)
+        ═══════════════════════════════════════ */
+        document.querySelectorAll('.why-feat-card, .why-stat-card, .filter-feature-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(500px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) translateY(-6px)`;
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+
+        /* ═══════════════════════════════════════
+        TEXT SPLIT ANIMATION for hero headings
+        ═══════════════════════════════════════ */
+        // Wrap each word in a span for staggered entrance on slide change
+        document.querySelectorAll('.slide-heading').forEach(h => {
+            h.innerHTML = h.innerHTML.replace(/<span>(.*?)<\/span>/g, (_, w) => `<span style="display:inline-block;transition:transform 0.6s ease 0.7s,opacity 0.6s ease 0.7s">${w}</span>`);
+        });
+
+        /* ═══════════════════════════════════════
+        SECTION EYEBROW LINE DRAW
+        ═══════════════════════════════════════ */
+        // The ::before pseudo line on .section-eyebrow animates width on reveal via CSS
+        const eyebrowObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.style.setProperty('--line-w', '20px');
+            });
+        }, { threshold: 0 });
+        document.querySelectorAll('.section-eyebrow').forEach(el => eyebrowObserver.observe(el));
+
+        /* ═══════════════════════════════════════
+        FORM — animated label focus
+        ═══════════════════════════════════════ */
+        document.querySelectorAll('.form-group input, .form-group select, .form-group textarea').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label').style.color = 'var(--blue)';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label').style.color = '';
+            });
+        });
+
+        /* ═══════════════════════════════════════
+        SUBMIT BUTTON RIPPLE
+        ═══════════════════════════════════════ */
+        document.querySelector('.btn-submit').addEventListener('click', function (e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.cssText = `
+                position:absolute; width:${size}px; height:${size}px; border-radius:50%;
+                background:rgba(255,255,255,0.25); top:${e.clientY - rect.top - size / 2}px;
+                left:${e.clientX - rect.left - size / 2}px;
+                animation: rippleAnim 0.6s ease-out forwards; pointer-events:none;
+            `;
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 700);
+        });
+
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `@keyframes rippleAnim { from{transform:scale(0);opacity:1} to{transform:scale(2.5);opacity:0} }`;
+        document.head.appendChild(rippleStyle);
+    </script>
+</body>
+
+</html>
